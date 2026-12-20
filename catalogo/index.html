@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regalito bebé · Catálogo</title>
+<meta name="claude:search" content="Catálogo de Regalito bebé: la página que ve quien recibe el regalo. Buscador, categorías y tarjetas de productos sin precios, filtrados por el presupuesto de quien regala. Elige un regalo y lo confirma. Productos cargados desde una hoja de Google.">
+<!-- Vista previa en WhatsApp. Cambia la dirección cuando el catálogo esté en su web definitiva (debe ser absoluta). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Regalito bebé">
+<meta property="og:title" content="Tienes un regalo para el bebé 🎁">
+<meta property="og:description" content="Elige lo que más os haga falta. Sin ver precios.">
+<meta property="og:image" content="https://oscarmonterdecamachoia-web.github.io/regalito-bebe/catalogo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--lav:#dfe4ff;--lav2:#eef0ff;--blue:#2f62e6;--deep:#1f47b4;--ink:#33343c;--soft:#5d606d;--line:#c9cbd6;--sun:#ffd166;--green:#0b7a43}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--lav);color:var(--ink);font:17px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--lav) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='%23fff' fill-opacity='.5'%3E%3Cpath d='M48 64c-13-9-16-15-12-20 4-4 10-2 12 3 2-5 8-7 12-3 4 5 1 11-12 20Z'/%3E%3Cpath d='m190 30 3.500 8.500 8.500 3.500-8.500 3.500-3.500 8.500-3.500-8.500-8.500-3.500 8.500-3.500Z'/%3E%3Ccircle cx='126' cy='126' r='5'/%3E%3Cpath d='M204 196c-10-7-12-11-9-15 3-3 8-1 9 2 1-3 6-5 9-2 3 4 1 8-9 15Z'/%3E%3Cpath d='m62 190 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Poppins,"Noto Sans",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.logo{display:inline-flex;align-items:center;gap:11px;font:700 25px/1 Poppins,sans-serif;letter-spacing:-.02em;color:#23242c;text-decoration:none}
+.logo svg{width:44px;height:44px;flex:none}.logo b{color:var(--blue)}
+.panel{background:#fff;border-radius:28px;box-shadow:0 14px 40px -24px rgb(31 42 90/.35)}
+
+/* Vista de prueba */
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 14px;border-radius:16px;background:#fff6d6;border:1.5px dashed #e0b84a;font-size:14px;color:#5b4500}
+.demo b{font-weight:700}.demo select{font:600 14px "Noto Sans",sans-serif;padding:6px 10px;border-radius:10px;border:1.5px solid #e0b84a;background:#fff;color:#4d3900}
+
+/* Saludo */
+.hi{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;padding:24px 28px;margin-bottom:16px}
+.hi>svg{width:86px;height:86px}
+.hi h1{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em}
+.hi h1 em{font-style:normal;color:var(--blue)}
+.hi p{margin-top:6px;color:var(--soft)}
+.nop{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 12px;border-radius:99px;background:#e9f8ee;border:1.5px solid #bfe6cd;color:#0b5a33;font-weight:600;font-size:14px}
+.nop svg{width:16px;height:16px}
+
+/* Buscador */
+.find{padding:22px 28px 26px}
+.find h2{font-size:26px;letter-spacing:-.02em;margin-bottom:14px}
+.search{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #2f62e633}
+.search input{flex:1;border:0;outline:0;padding:14px 18px;font:17px "Noto Sans",sans-serif;color:var(--ink);background:none}
+.search input::placeholder{color:#7b7e8a}
+.search button{width:60px;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+.search button svg{width:26px;height:26px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.dd{position:relative}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;border:0;border-radius:12px;background:#f1f2f6;color:#55586a;font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap}
+.fbtn svg{width:18px;height:18px;transition:rotate .15s}.fbtn[aria-expanded=true] svg{rotate:180deg}
+.fbtn.on{background:var(--lav);color:var(--deep)}
+.menu{position:absolute;z-index:6;top:calc(100% + 6px);left:0;width:max-content;min-width:230px;max-width:min(320px,calc(100vw - 40px));max-height:min(60vh,420px);overflow:auto;padding:6px;border-radius:16px;background:#fff;box-shadow:0 18px 40px -12px rgb(31 42 90/.35),0 0 0 1px #e6e8f2}
+.menu.right{left:auto;right:0}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;text-align:left;font-size:15px;cursor:pointer}
+.menu button:hover{background:var(--lav2)}.menu button[aria-checked=true]{color:var(--deep);font-weight:700;background:var(--lav2)}
+.menu small{color:var(--soft);font-weight:400}
+.clear{border:0;background:none;color:var(--deep);font-weight:600;font-size:15px;text-decoration:underline;cursor:pointer;padding:8px 4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{padding:2px 10px;border-radius:99px;background:#fff3cc;color:#6b5100;font-size:13px;font-weight:600}
+.count{margin:18px 0 10px;color:var(--soft);font-size:15px}
+
+/* Productos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid #e6e8f2;border-radius:20px;overflow:hidden;transition:border-color .15s,box-shadow .15s,translate .15s}
+.card:hover{translate:0 -2px;box-shadow:0 12px 26px -16px rgb(31 42 90/.4)}
+.card.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue),0 14px 30px -14px #2f62e680}
+.pic{aspect-ratio:1;display:grid;place-items:center;background:var(--bgc,#eef0ff)}
+.pic svg{width:56%;height:56%}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tick{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:none;place-items:center;box-shadow:0 4px 10px #2f62e655}
+.tick svg{width:18px;height:18px}.card.on .tick{display:grid}
+.info{display:flex;flex-direction:column;gap:6px;flex:1;padding:14px 16px 16px}
+.info h3{font-size:18px}
+.info p{font-size:15px;color:var(--soft);line-height:1.45}
+.age{padding:2px 10px;border-radius:99px;background:var(--lav2);color:var(--deep);font-size:13px;font-weight:600}
+.pick{margin-top:auto;padding-top:10px}
+.pick button{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-weight:700;font-size:16px;cursor:pointer}
+.card.on .pick button{background:var(--blue);color:#fff}
+.empty{padding:40px 20px;text-align:center;color:var(--soft)}
+.empty b{display:block;font:600 20px Poppins,sans-serif;color:var(--ink);margin-bottom:6px}
+
+/* Barra de confirmar */
+.bar{visibility:hidden;position:fixed;inset:auto 0 0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(8px);box-shadow:0 -8px 26px -12px rgb(31 42 90/.35);translate:0 110%;transition:translate .25s}
+.bar.show{translate:0 0;visibility:visible}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar p{font-size:15px;color:var(--soft);line-height:1.3}.bar p b{display:block;color:var(--ink);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 24px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 10px 24px -8px rgb(47 98 230/.55);white-space:nowrap}
+.btn svg{width:18px;height:18px}
+main{padding-bottom:120px}
+
+/* Diálogo */
+dialog{border:0;border-radius:26px;padding:0;width:min(440px,100% - 32px);box-shadow:0 30px 60px -20px rgb(31 42 90/.5)}
+dialog::backdrop{background:rgb(31 42 90/.45)}
+.dlg{padding:26px;text-align:center}
+.dlg .pic{width:150px;margin:0 auto 16px;border-radius:20px}
+.dlg h2{font-size:24px}.dlg p{margin-top:8px;color:var(--soft)}
+.dlg .btn{width:100%;margin-top:20px}
+.dlg .two{width:100%;margin-top:10px;min-height:48px;border:0;background:none;color:var(--deep);font-weight:600;cursor:pointer}
+.det{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;text-align:left;font-weight:600;font-size:15px}.det small{color:var(--soft);font-weight:400;font-size:13px}
+#det{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:16px/1.4 "Noto Sans",sans-serif;color:var(--ink);resize:vertical}
+#det:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #2f62e633}
+.dlg p.small{font-size:14px}.mydet{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--lav2);color:var(--ink);font-size:14px;text-align:left;overflow-wrap:anywhere}
+.done{display:none}.sent .ask{display:none}.sent .done{display:block}
+.ok{width:66px;height:66px;margin:0 auto 14px;border-radius:50%;background:#e9f8ee;color:var(--green);display:grid;place-items:center}.ok svg{width:34px;height:34px}
+.note{margin-top:14px;padding:10px 12px;border-radius:12px;background:#fff6d6;color:#5b4500;font-size:13px;text-align:left}
+
+footer{padding:26px 0 34px;text-align:center;color:var(--soft);font-size:14px}
+footer b{color:#a83253}
+
+@media(max-width:640px){
+ .wrap{width:min(100% - 24px,1180px)}
+ .hi{grid-template-columns:1fr;text-align:center;justify-items:center;padding:22px 18px;gap:10px}
+ .hi>svg{width:70px;height:70px}
+ .find{padding:18px 16px 20px;border-radius:22px}.find h2{font-size:22px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .info{padding:10px 11px 12px;gap:4px}.info h3{font-size:15px}.info p{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .age,.tag{font-size:11.500px;padding:2px 8px}.fbtn{min-height:42px;padding:8px 13px;font-size:15px}
+ .pick button{min-height:42px;font-size:14px}
+ .bar p{font-size:13px}.bar p b{font-size:15px}.btn{padding-inline:18px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="body" viewBox="0 0 100 100"><path d="M36 46H64L88 60 79 75 70 71V80Q69 92 57 97 50 89 43 97 31 92 30 80V71L21 75 12 60Z" fill="#ffd95e"/><path d="M64 46 88 60 79 75 70 71V80Q69 92 57 97L54 94Q62 88 62 76V46Z" fill="#f5c23c"/><path d="M47 8Q45 1 51 2 50 5 53 7 56 3 58 6 57 10 53 11Z" fill="#f5c23c"/><path d="M50 7C66 7 76 18 76 32 76 46 66 55 50 55S24 46 24 32C24 18 34 7 50 7Z" fill="#ffd95e"/><path d="M50 7C66 7 76 18 76 32 76 46 66 55 50 55 62 49 67 42 67 31S61 12 50 7Z" fill="#f5c23c"/><ellipse cx="50" cy="41" rx="18" ry="13.500" fill="#fff3cd"/><ellipse cx="50" cy="41.500" rx="14.500" ry="10.500" fill="#b98a2c"/><path d="M37 46Q50 38 63 46 58 52 50 52T37 46Z" fill="#d9a83f"/><path d="M38 27Q42 20 50 20T62 27Q58 32 50 32T38 27Z" fill="#f58a3c"/><path d="M38 27Q50 30 62 27 58 32 50 32T38 27Z" fill="#d96f22"/><g fill="#33343c"><circle cx="36" cy="20" r="3"/><circle cx="64" cy="20" r="3"/></g><g fill="#fff"><circle cx="37" cy="19" r="1"/><circle cx="65" cy="19" r="1"/><circle cx="50" cy="62" r="2"/><circle cx="50" cy="71" r="2"/><circle cx="50" cy="80" r="2"/></g></symbol><symbol id="bear" viewBox="0 0 100 100"><circle cx="25" cy="27" r="14" fill="#c98f62"/><circle cx="75" cy="27" r="14" fill="#b57c50"/><circle cx="25" cy="27" r="7" fill="#f7c9b0"/><circle cx="75" cy="27" r="7" fill="#f7c9b0"/><ellipse cx="50" cy="52" rx="37" ry="35" fill="#d8a074"/><path d="M50 17c20 0 37 16 37 35S70 87 50 87c16-6 25-18 25-35S66 23 50 17Z" fill="#c98f62"/><ellipse cx="50" cy="65" rx="17" ry="13" fill="#fbe6d6"/><ellipse cx="50" cy="59" rx="6" ry="4.5" fill="#4a3428"/><path d="M50 63v5m-7 1q4 5 7-1 3 6 7 1" fill="none" stroke="#4a3428" stroke-width="2.4" stroke-linecap="round"/><g fill="#4a3428"><circle cx="35" cy="48" r="4"/><circle cx="65" cy="48" r="4"/></g><g fill="#f7a9a9" opacity=".7"><circle cx="27" cy="60" r="5"/><circle cx="73" cy="60" r="5"/></g></symbol><symbol id="rings" viewBox="0 0 100 100"><rect x="14" y="76" width="72" height="15" rx="7.5" fill="#2f62e6"/><rect x="20" y="61" width="60" height="15" rx="7.5" fill="#58b8a8"/><rect x="26" y="46" width="48" height="15" rx="7.5" fill="#ffd166"/><rect x="32" y="31" width="36" height="15" rx="7.5" fill="#f58ba5"/><circle cx="50" cy="20" r="12" fill="#9db7ff"/><g fill="#fff" opacity=".4"><rect x="21" y="79" width="26" height="3.5" rx="2"/><rect x="27" y="64" width="21" height="3.5" rx="2"/><rect x="33" y="49" width="16" height="3.5" rx="2"/><rect x="38" y="34" width="11" height="3.5" rx="2"/><circle cx="46" cy="16" r="3"/></g></symbol><symbol id="diaper" viewBox="0 0 100 100"><path d="M18 22H82L86 89Q86 94 81 94H19Q14 94 14 89Z" fill="#cfe0ff"/><path d="M70 22H82L86 89Q86 94 81 94H74Z" fill="#aec8fb"/><rect x="16" y="9" width="68" height="15" rx="4" fill="#7d9cf5"/><rect x="39" y="13" width="22" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="24" y="34" width="50" height="44" rx="10" fill="#fff"/><path d="M31 45Q49 49 67 45V56Q57 57 56 70 49 76 42 70 41 57 31 56Z" fill="#cfe0ff"/><path d="M31 45Q49 49 67 45V50Q49 54 31 50Z" fill="#7d9cf5"/><rect x="28" y="46" width="8" height="6" rx="2" fill="#ffd166"/><rect x="62" y="46" width="8" height="6" rx="2" fill="#ffd166"/><path d="M49 66c-5-3-6-6-4-8 2-2 4-1 4 1 0-2 2-3 4-1 2 2 1 5-4 8Z" fill="#f58ba5"/><rect x="56" y="82" width="22" height="8" rx="4" fill="#ffd166"/></symbol><symbol id="box" viewBox="0 0 100 100"><path d="M10 34 50 46 90 34V80L50 94 10 80Z" fill="#d8a074"/><path d="M50 46 90 34V80L50 94Z" fill="#b57c50"/><path d="M10 34 50 20 90 34 50 48Z" fill="#edc19c"/><path d="m27 28 40 13v13l-10 3V45L17 31Z" fill="#f7b8c8"/><path d="M50 22C38 20 30 12 36 7s13 3 14 15c1-12 8-20 14-15s-2 13-14 15Z" fill="#f58ba5"/></symbol><symbol id="go" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="ok" viewBox="0 0 24 24"><path d="m5 13 5 5L19 7" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="logo" viewBox="0 0 48 48"><path d="M24 13C17 13 10 10 12 5s10-2 12 8c2-10 10-13 12-8s-5 8-12 8Z" fill="#f58ba5"/><path d="M24 13c-4 0-8-2-7-4s5 0 7 4c2-4 6-6 7-4s-3 4-7 4Z" fill="#d9607f"/><path d="M7 20h34v17a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8Z" fill="#2f62e6"/><rect x="4" y="12" width="40" height="10" rx="4" fill="#5c86f2"/><rect x="20" y="12" width="8" height="10" fill="#f58ba5"/><g fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round"><path d="M13.500 31q2.500-3 5 0M29.500 31q2.500-3 5 0M20.500 36q3.500 3.500 7 0"/></g><g fill="#f7b8c8"><circle cx="13" cy="36" r="2.400"/><circle cx="35" cy="36" r="2.400"/></g></symbol>
+<symbol id="trike" viewBox="0 0 100 100"><circle cx="26" cy="72" r="15" fill="none" stroke="#33343c" stroke-width="7"/><circle cx="76" cy="72" r="15" fill="none" stroke="#33343c" stroke-width="7"/><path d="M26 72 46 44h22l8 28M46 44l-4-14" fill="none" stroke="#5aa8a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 28h18" stroke="#33343c" stroke-width="7" stroke-linecap="round"/><path d="M60 40c6-10 14-12 20-10" fill="none" stroke="#33343c" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="m15.500 15.500 5 5" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+<symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.600 5.100A10 10 0 0 1 12 5c5 0 9 4.500 10 7a12 12 0 0 1-3 4.100M6.600 6.600C4.300 8 2.700 10.200 2 12c1 2.500 5 7 10 7a9.700 9.700 0 0 0 5.400-1.600M9.900 9.900a3 3 0 0 0 4.200 4.200" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+</svg>
+
+<header><div class="wrap"><span class="logo"><svg aria-hidden="true"><use href="#logo"/></svg><span>Regalito <b>bebé</b></span></span></div></header>
+
+<main class="wrap">
+<div class="demo" id="demo" hidden>
+ <span><b>Vista de prueba.</b> Así verá <span id="d-para"></span> el catálogo si el presupuesto es</span>
+ <select id="d-range" aria-label="Presupuesto de la prueba">
+  <option value="0-30">Detalle (hasta 30 €)</option>
+  <option value="30-70" selected>Regalo (30 a 70 €)</option>
+  <option value="70-200">Gran regalo (más de 70 €)</option>
+ </select>
+</div>
+
+<section class="panel hi">
+ <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#box"/></svg>
+ <div>
+  <h1><em id="from">Marta</em> quiere hacerte un regalo</h1>
+  <p>Elige lo que más os haga falta. Cuando lo elijas, se lo diremos para que lo compre.</p>
+ </div>
+</section>
+
+<section class="panel find" aria-labelledby="find-t">
+ <h2 id="find-t">Buscador de regalos</h2>
+ <form class="search" id="search" role="search">
+  <input id="q" type="search" placeholder="Buscar regalos: peluche, pañales…" aria-label="Buscar regalos" autocomplete="off">
+  <button type="submit" aria-label="Buscar"><svg aria-hidden="true"><use href="#search"/></svg></button>
+ </form>
+ <div class="filters">
+  <div class="dd"><button type="button" class="fbtn" id="b-cat" aria-expanded="false" aria-controls="m-cat"><span>Colecciones</span><svg aria-hidden="true"><use href="#caret"/></svg></button><div class="menu" id="m-cat" hidden></div></div>
+  <div class="dd"><button type="button" class="fbtn" id="b-age" aria-expanded="false" aria-controls="m-age"><span>Edad</span><svg aria-hidden="true"><use href="#caret"/></svg></button><div class="menu right" id="m-age" hidden></div></div>
+  <button type="button" class="clear" id="clear" hidden>Quitar filtros</button>
+ </div>
+ <p class="count" id="count" aria-live="polite"></p>
+ <div class="grid" id="grid"></div>
+</section>
+</main>
+
+<footer><b>♥</b> Regalito bebé · App sin ánimo de lucro</footer>
+
+<div class="bar" id="bar">
+ <div class="wrap">
+  <p>Has elegido<b id="bar-name"></b></p>
+  <button class="btn" id="confirm" type="button">Confirmar regalo<svg aria-hidden="true"><use href="#go"/></svg></button>
+ </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+ <div class="dlg">
+  <div class="ask">
+   <div class="pic" id="dlg-pic"></div>
+   <h2 id="dlg-t">¿Este es tu regalo?</h2>
+   <p><b id="dlg-name"></b></p>
+   <label class="det" for="det">¿Quieres añadir algún detalle? <small>Opcional</small></label>
+   <textarea id="det" rows="3" maxlength="300" placeholder="Por ejemplo: la marca que usáis, la talla, el color o el modelo"></textarea>
+   <p class="small">Se lo pasaremos a <span class="from"></span> junto con tu elección para que lo compre y te llegue a casa.</p>
+   <button class="btn" id="yes" type="button">Sí, elijo este</button>
+   <button class="two" id="no" type="button">Seguir mirando</button>
+  </div>
+  <div class="done">
+   <div class="ok"><svg aria-hidden="true"><use href="#ok"/></svg></div>
+   <h2>¡Regalo elegido!</h2>
+   <p>Ya se lo hemos dicho a <span class="from"></span>. Ahora solo falta que lo compre.</p>
+   <p class="mydet" id="mydet" hidden></p>
+   <p class="note" id="demo-note" hidden>Vista de prueba: todavía no se envía ningún aviso.</p>
+   <button class="two" id="back" type="button">Ver el catálogo</button>
+  </div>
+ </div>
+</dialog>
+
+<script>
+// PRODUCTOS: se generan desde la hoja "Regalito bebé - Catálogo de productos". No editar a mano.
+const PRODUCTS = /*PRODUCTS*/[{"nombre": "Alfombrilla de agua", "descripcion": "Para jugar boca abajo: los peces se mueven al tocarla.", "categoria": "Alfombras y Gimnasios", "edad": "3-6 meses", "precio": 12.95, "imagen": ""}, {"nombre": "Sonajeros de calcetín y muñeca", "descripcion": "Calcetines y pulseras con sonajero para que se descubra manos y pies.", "categoria": "Mordedores y Sonajeros", "edad": "0-3 meses", "precio": 12.34, "imagen": "img/sonajeros-calcetin.jpg"}, {"nombre": "Juego de pesca de tela", "descripcion": "Peces blandos, caña y vasitos apilables en una bolsa.", "categoria": "Juguetes", "edad": "12-18 meses", "precio": 16.99, "imagen": ""}, {"nombre": "Dinosaurio musical", "descripcion": "Gatea, suena y tiene luces. Para animar a gatear.", "categoria": "Juguetes", "edad": "6-12 meses", "precio": 18.59, "imagen": ""}, {"nombre": "Alfombra piano musical", "descripcion": "Alfombra con teclas que suenan al pisarlas.", "categoria": "Alfombras y Gimnasios", "edad": "12-18 meses", "precio": 24.99, "imagen": "img/alfombra-piano.jpg"}, {"nombre": "Peluche nutria que respira", "descripcion": "Peluche con luz, música y movimiento de respiración que ayuda a dormir.", "categoria": "Peluches y Doudous", "edad": "0-3 meses", "precio": 31.99, "imagen": ""}, {"nombre": "Parking de coches de madera", "descripcion": "Rampa con coches para lanzar y recoger.", "categoria": "Juguetes", "edad": "12-18 meses", "precio": 31.99, "imagen": ""}, {"nombre": "Kit de juegos sensoriales", "descripcion": "Cubos, anillas y piezas para tocar y explorar.", "categoria": "Juguetes", "edad": "6-12 meses", "precio": 36.27, "imagen": ""}, {"nombre": "Granja de peluche", "descripcion": "Granero de tela con animales que suenan.", "categoria": "Peluches y Doudous", "edad": "6-12 meses", "precio": 37.69, "imagen": ""}, {"nombre": "Kit de mordedores y bloques blandos", "descripcion": "Bloques blandos, anillas y mordedores para morder y apilar.", "categoria": "Mordedores y Sonajeros", "edad": "6-12 meses", "precio": 42.39, "imagen": ""}, {"nombre": "Pack de pañales", "descripcion": "Pañales para el día a día. Dinos la marca y la talla que usáis.", "categoria": "Pañales", "edad": "6-12 meses", "precio": 79.87, "imagen": "img/panales.jpg"}, {"nombre": "Gimnasio de actividades", "descripcion": "Manta con arco y juguetes colgantes para tumbarse y jugar.", "categoria": "Alfombras y Gimnasios", "edad": "0-3 meses", "precio": 74.99, "imagen": ""}, {"nombre": "Triciclo evolutivo", "descripcion": "Crece con el bebé: de triciclo a bici sin pedales.", "categoria": "Juguetes", "edad": "18+ meses", "precio": 89.91, "imagen": ""}, {"nombre": "Tipi infantil con luces", "descripcion": "Tienda de campaña con alfombra acolchada para su rincón.", "categoria": "Deco", "edad": "18+ meses", "precio": 89.9, "imagen": ""}, {"nombre": "Canastilla con osito", "descripcion": "Cesta de recién nacido con peluche y productos de higiene.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 89.95, "imagen": ""}, {"nombre": "Mono de lana merino", "descripcion": "Mono de invierno con capucha para salir de paseo abrigado.", "categoria": "Ropa", "edad": "0-3 meses", "precio": 101.88, "imagen": ""}, {"nombre": "Saco de dormir de merino", "descripcion": "Saco de dormir de lana para todo el año.", "categoria": "Hora de dormir", "edad": "0-3 meses", "precio": 125.0, "imagen": ""}, {"nombre": "Canastilla de recién nacido", "descripcion": "Cesta con chupetes, biberón, cosmética y peluche.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 149.95, "imagen": ""}, {"nombre": "Chupetes", "descripcion": "Chupetes de silicona suave con su caja.", "categoria": "Chupetes y Chupeteros", "edad": "0-3 meses", "precio": 9.95, "imagen": ""}, {"nombre": "Chupetero de bolitas de madera", "descripcion": "Chupetero de madera natural con pinza segura.", "categoria": "Chupetes y Chupeteros", "edad": "3-6 meses", "precio": 12.9, "imagen": ""}, {"nombre": "Chupetes de noche que brillan", "descripcion": "Brillan en la oscuridad para encontrarlos sin encender la luz.", "categoria": "Chupetes y Chupeteros", "edad": "6-12 meses", "precio": 11.5, "imagen": ""}, {"nombre": "Esterilizador de chupetes portátil", "descripcion": "Esteriliza los chupetes en pocos minutos.", "categoria": "Chupetes y Chupeteros", "edad": "0-3 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Chupetes por etapas", "descripcion": "Un chupete para cada etapa del bebé.", "categoria": "Chupetes y Chupeteros", "edad": "3-6 meses", "precio": 44.9, "imagen": ""}, {"nombre": "Chupetero y mordedor con su nombre", "descripcion": "Chupetero personalizado con mordedor a juego.", "categoria": "Chupetes y Chupeteros", "edad": "6-12 meses", "precio": 34.95, "imagen": ""}, {"nombre": "Chupetero de plata grabado", "descripcion": "Chupetero de plata de ley con su nombre grabado.", "categoria": "Chupetes y Chupeteros", "edad": "0-3 meses", "precio": 89.0, "imagen": ""}, {"nombre": "Chupetero de oro para bautizo", "descripcion": "Un recuerdo para toda la vida, en caja de regalo.", "categoria": "Chupetes y Chupeteros", "edad": "3-6 meses", "precio": 129.0, "imagen": ""}, {"nombre": "Pack anual de chupetes", "descripcion": "Doce chupetes ortodónticos para todo el año, con estuche.", "categoria": "Chupetes y Chupeteros", "edad": "12-18 meses", "precio": 74.9, "imagen": ""}, {"nombre": "Capa de baño con orejitas", "descripcion": "Toalla con capucha de algodón suave.", "categoria": "Toallas y Capas", "edad": "0-3 meses", "precio": 19.9, "imagen": ""}, {"nombre": "Toallas de muselina", "descripcion": "Ligeras y de secado rápido.", "categoria": "Toallas y Capas", "edad": "3-6 meses", "precio": 16.95, "imagen": ""}, {"nombre": "Poncho de baño de animales", "descripcion": "Poncho con capucha para después del baño.", "categoria": "Toallas y Capas", "edad": "12-18 meses", "precio": 24.9, "imagen": ""}, {"nombre": "Capa y manopla bordadas", "descripcion": "Set de capa de baño y manopla a juego.", "categoria": "Toallas y Capas", "edad": "0-3 meses", "precio": 36.9, "imagen": ""}, {"nombre": "Capa de bambú XXL", "descripcion": "Más grande y absorbente, le sirve mientras crece.", "categoria": "Toallas y Capas", "edad": "6-12 meses", "precio": 42.0, "imagen": ""}, {"nombre": "Albornoz con su nombre", "descripcion": "Albornoz de algodón con su nombre bordado.", "categoria": "Toallas y Capas", "edad": "18+ meses", "precio": 49.9, "imagen": ""}, {"nombre": "Set de baño completo", "descripcion": "Capas, toallas y manoplas a juego.", "categoria": "Toallas y Capas", "edad": "0-3 meses", "precio": 79.9, "imagen": ""}, {"nombre": "Capa de baño de lino orgánico", "descripcion": "Tejido natural, suave y transpirable.", "categoria": "Toallas y Capas", "edad": "3-6 meses", "precio": 74.0, "imagen": ""}, {"nombre": "Toallas a juego bebé y mamá", "descripcion": "Capa para el bebé y toalla grande a juego.", "categoria": "Toallas y Capas", "edad": "6-12 meses", "precio": 95.0, "imagen": ""}, {"nombre": "Muselinas estampadas", "descripcion": "Para el hombro, el carrito o como babero.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "0-3 meses", "precio": 18.9, "imagen": ""}, {"nombre": "Arrullo de algodón", "descripcion": "Para envolverle y que duerma tranquilo.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "0-3 meses", "precio": 24.9, "imagen": ""}, {"nombre": "Manta de punto para el carrito", "descripcion": "Pequeña y suave, cabe en cualquier carrito.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "6-12 meses", "precio": 27.5, "imagen": ""}, {"nombre": "Saco arrullo con cremallera", "descripcion": "Se pone fácil y no se suelta por la noche.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "0-3 meses", "precio": 39.95, "imagen": ""}, {"nombre": "Manta de lana merino", "descripcion": "Abriga sin dar calor de más.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "3-6 meses", "precio": 54.9, "imagen": ""}, {"nombre": "Muselinas y babero con su nombre", "descripcion": "Set personalizado de muselinas y babero.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "6-12 meses", "precio": 34.9, "imagen": ""}, {"nombre": "Arrullo bordado a mano", "descripcion": "Arrullo de algodón con bordado artesanal.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "0-3 meses", "precio": 89.0, "imagen": ""}, {"nombre": "Manta de cachemir", "descripcion": "Muy suave, para el paseo o la cuna.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "3-6 meses", "precio": 119.0, "imagen": ""}, {"nombre": "Manta acolchada XXL", "descripcion": "Para jugar en el suelo. Se lava a máquina.", "categoria": "Mantas, Arrullos y Muselinas", "edad": "12-18 meses", "precio": 79.9, "imagen": ""}, {"nombre": "Cambiador portátil plegable", "descripcion": "Para cambiarle cómodamente fuera de casa.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 19.95, "imagen": "img/cambiador.jpg"}, {"nombre": "Fundas de cambiador", "descripcion": "Fundas impermeables de algodón.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 22.9, "imagen": ""}, {"nombre": "Cambiador de bolsillo", "descripcion": "Se pliega y cabe en cualquier bolso.", "categoria": "Pañales", "edad": "6-12 meses", "precio": 25.9, "imagen": ""}, {"nombre": "Colchón cambiador antivuelco", "descripcion": "Con bordes altos para que no se gire.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 45.0, "imagen": ""}, {"nombre": "Mochila cambiador", "descripcion": "Con cambiador, bolsillos térmicos y sitio para todo.", "categoria": "Pañales", "edad": "3-6 meses", "precio": 59.9, "imagen": ""}, {"nombre": "Organizador de pañales colgante", "descripcion": "Todo a mano junto al cambiador.", "categoria": "Pañales", "edad": "6-12 meses", "precio": 34.9, "imagen": ""}, {"nombre": "Mueble cambiador con bañera", "descripcion": "Cambiador y bañera en un solo mueble.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 149.0, "imagen": ""}, {"nombre": "Mochila cambiador premium", "descripcion": "Piel vegana, muchos bolsillos y cambiador acolchado.", "categoria": "Pañales", "edad": "3-6 meses", "precio": 89.9, "imagen": ""}, {"nombre": "Cambiador de pared plegable", "descripcion": "Se recoge contra la pared y ahorra espacio.", "categoria": "Pañales", "edad": "12-18 meses", "precio": 119.0, "imagen": ""}, {"nombre": "Mordedor de anilla de silicona", "descripcion": "Fácil de agarrar y alivia las encías.", "categoria": "Mordedores y Sonajeros", "edad": "3-6 meses", "precio": 9.9, "imagen": ""}, {"nombre": "Sonajero de madera", "descripcion": "Madera natural con cascabel suave.", "categoria": "Mordedores y Sonajeros", "edad": "0-3 meses", "precio": 12.5, "imagen": ""}, {"nombre": "Mordedor refrigerante de frutas", "descripcion": "Se enfría en la nevera para calmar las encías.", "categoria": "Mordedores y Sonajeros", "edad": "6-12 meses", "precio": 14.95, "imagen": ""}, {"nombre": "Set de mordedores y sonajeros", "descripcion": "Texturas y sonidos diferentes para descubrir.", "categoria": "Mordedores y Sonajeros", "edad": "3-6 meses", "precio": 32.9, "imagen": ""}, {"nombre": "Sonajero musical de peluche", "descripcion": "Suena una nana al agitarlo.", "categoria": "Mordedores y Sonajeros", "edad": "0-3 meses", "precio": 36.0, "imagen": ""}, {"nombre": "Caja sensorial de mordedores", "descripcion": "Mordedores de formas y texturas en una caja.", "categoria": "Mordedores y Sonajeros", "edad": "6-12 meses", "precio": 44.9, "imagen": ""}, {"nombre": "Cofre de sonajeros de madera", "descripcion": "Seis sonajeros artesanales en un cofre.", "categoria": "Mordedores y Sonajeros", "edad": "0-3 meses", "precio": 74.9, "imagen": ""}, {"nombre": "Mordedores de plata y madera", "descripcion": "Set de recuerdo en caja de regalo.", "categoria": "Mordedores y Sonajeros", "edad": "6-12 meses", "precio": 89.0, "imagen": ""}, {"nombre": "Baúl sensorial", "descripcion": "Sonajeros, mordedores y piezas para explorar.", "categoria": "Mordedores y Sonajeros", "edad": "12-18 meses", "precio": 99.0, "imagen": ""}, {"nombre": "Alfombra de agua pequeña", "descripcion": "Para jugar boca abajo sin mojarse.", "categoria": "Alfombras y Gimnasios", "edad": "3-6 meses", "precio": 14.9, "imagen": ""}, {"nombre": "Libro de tela para el suelo", "descripcion": "Se despliega y tiene texturas y espejo.", "categoria": "Alfombras y Gimnasios", "edad": "0-3 meses", "precio": 16.9, "imagen": ""}, {"nombre": "Alfombra puzzle", "descripcion": "Piezas de goma eva para gatear seguro.", "categoria": "Alfombras y Gimnasios", "edad": "12-18 meses", "precio": 24.9, "imagen": ""}, {"nombre": "Alfombra de juegos reversible", "descripcion": "Un dibujo por cada lado y fácil de limpiar.", "categoria": "Alfombras y Gimnasios", "edad": "6-12 meses", "precio": 49.9, "imagen": ""}, {"nombre": "Gimnasio de madera", "descripcion": "Arco de madera con juguetes colgantes.", "categoria": "Alfombras y Gimnasios", "edad": "0-3 meses", "precio": 59.0, "imagen": ""}, {"nombre": "Alfombra sensorial de texturas", "descripcion": "Zonas con texturas y sonidos para tocar.", "categoria": "Alfombras y Gimnasios", "edad": "3-6 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Gimnasio musical con luces", "descripcion": "Piano para dar pataditas, luces y canciones.", "categoria": "Alfombras y Gimnasios", "edad": "0-3 meses", "precio": 79.9, "imagen": ""}, {"nombre": "Alfombra acolchada plegable XXL", "descripcion": "Cubre el salón y se guarda plegada.", "categoria": "Alfombras y Gimnasios", "edad": "6-12 meses", "precio": 89.0, "imagen": ""}, {"nombre": "Parque con alfombra de juego", "descripcion": "Zona de juego segura con alfombra acolchada.", "categoria": "Alfombras y Gimnasios", "edad": "12-18 meses", "precio": 149.0, "imagen": ""}, {"nombre": "Doudou conejito", "descripcion": "Suave y pequeño, perfecto para dormir.", "categoria": "Peluches y Doudous", "edad": "0-3 meses", "precio": 14.9, "imagen": ""}, {"nombre": "Osito de peluche pequeño", "descripcion": "El primer peluche, lavable a máquina.", "categoria": "Peluches y Doudous", "edad": "3-6 meses", "precio": 19.9, "imagen": ""}, {"nombre": "Doudou con chupetero", "descripcion": "Doudou que sujeta el chupete para no perderlo.", "categoria": "Peluches y Doudous", "edad": "6-12 meses", "precio": 22.5, "imagen": ""}, {"nombre": "Peluche con ruido blanco", "descripcion": "Ruido blanco y latido para ayudarle a dormir.", "categoria": "Peluches y Doudous", "edad": "0-3 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Doudou con su nombre", "descripcion": "Doudou bordado con su nombre.", "categoria": "Peluches y Doudous", "edad": "3-6 meses", "precio": 34.9, "imagen": ""}, {"nombre": "Osito de peluche gigante", "descripcion": "Un metro de abrazos para su habitación.", "categoria": "Peluches y Doudous", "edad": "18+ meses", "precio": 54.9, "imagen": ""}, {"nombre": "Oso de peluche artesanal", "descripcion": "Hecho a mano, para guardar de recuerdo.", "categoria": "Peluches y Doudous", "edad": "0-3 meses", "precio": 95.0, "imagen": ""}, {"nombre": "Peluche y manta a juego", "descripcion": "Set de peluche y manta en caja de regalo.", "categoria": "Peluches y Doudous", "edad": "3-6 meses", "precio": 79.0, "imagen": ""}, {"nombre": "Peluche proyector de estrellas", "descripcion": "Proyecta estrellas en el techo con música.", "categoria": "Peluches y Doudous", "edad": "6-12 meses", "precio": 74.9, "imagen": ""}, {"nombre": "Libro de baño", "descripcion": "Libro blando que flota en la bañera.", "categoria": "Juguetes", "edad": "3-6 meses", "precio": 9.95, "imagen": ""}, {"nombre": "Cubos apilables", "descripcion": "Para apilar, encajar y tirar.", "categoria": "Juguetes", "edad": "6-12 meses", "precio": 12.9, "imagen": ""}, {"nombre": "Pelotas sensoriales", "descripcion": "Texturas y colores para agarrar y rodar.", "categoria": "Juguetes", "edad": "6-12 meses", "precio": 16.9, "imagen": ""}, {"nombre": "Mesa de actividades musical", "descripcion": "Botones, luces y canciones para jugar de pie.", "categoria": "Juguetes", "edad": "6-12 meses", "precio": 49.9, "imagen": ""}, {"nombre": "Andador de actividades", "descripcion": "Le ayuda a dar sus primeros pasos.", "categoria": "Juguetes", "edad": "12-18 meses", "precio": 54.9, "imagen": ""}, {"nombre": "Cocinita de madera pequeña", "descripcion": "Con cazos y fogones para jugar a cocinar.", "categoria": "Juguetes", "edad": "18+ meses", "precio": 64.9, "imagen": ""}, {"nombre": "Correpasillos de madera", "descripcion": "Para empujarse con los pies por casa.", "categoria": "Juguetes", "edad": "12-18 meses", "precio": 89.0, "imagen": ""}, {"nombre": "Cocina de madera grande", "descripcion": "Con horno, nevera y fregadero.", "categoria": "Juguetes", "edad": "18+ meses", "precio": 129.0, "imagen": ""}, {"nombre": "Triángulo para trepar", "descripcion": "Para trepar y moverse con libertad.", "categoria": "Juguetes", "edad": "18+ meses", "precio": 149.0, "imagen": ""}, {"nombre": "Kit de cuidado del bebé", "descripcion": "Cepillo, peine, tijeras y lima en un estuche.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 14.9, "imagen": ""}, {"nombre": "Termómetro de baño de pato", "descripcion": "Avisa si el agua está demasiado caliente.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 11.9, "imagen": ""}, {"nombre": "Neceser con cremas de bebé", "descripcion": "Crema, gel y colonia para el día a día.", "categoria": "Cuidado y Baño", "edad": "3-6 meses", "precio": 24.9, "imagen": ""}, {"nombre": "Bañera plegable", "descripcion": "Se pliega y se guarda en cualquier rincón.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Hamaca de baño", "descripcion": "Le sujeta en la bañera para bañarle con las dos manos.", "categoria": "Cuidado y Baño", "edad": "3-6 meses", "precio": 34.9, "imagen": ""}, {"nombre": "Kit de higiene eléctrico", "descripcion": "Aspirador nasal y lima de uñas eléctricos.", "categoria": "Cuidado y Baño", "edad": "6-12 meses", "precio": 49.9, "imagen": ""}, {"nombre": "Bañera con cambiador y patas", "descripcion": "Baña y cambia al bebé sin agacharte.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 119.0, "imagen": ""}, {"nombre": "Lote de cosmética natural", "descripcion": "Productos de baño y crema con ingredientes naturales.", "categoria": "Cuidado y Baño", "edad": "3-6 meses", "precio": 74.9, "imagen": ""}, {"nombre": "Pañales y toallitas para 3 meses", "descripcion": "Pañales y toallitas en casa cada mes, durante 3 meses. Dinos la marca y la talla.", "categoria": "Pañales", "edad": "6-12 meses", "precio": 89.9, "imagen": "img/panales.jpg"}, {"nombre": "Baberos impermeables", "descripcion": "Se limpian con un trapo y secan rápido.", "categoria": "Hora de Comer", "edad": "6-12 meses", "precio": 12.9, "imagen": ""}, {"nombre": "Plato y cuchara de silicona", "descripcion": "El plato se pega a la mesa y no se vuelca.", "categoria": "Hora de Comer", "edad": "6-12 meses", "precio": 16.9, "imagen": ""}, {"nombre": "Vaso de aprendizaje antigoteo", "descripcion": "Para empezar a beber solo sin mojarse.", "categoria": "Hora de Comer", "edad": "12-18 meses", "precio": 11.95, "imagen": ""}, {"nombre": "Biberones anticólicos", "descripcion": "Ayudan a que trague menos aire.", "categoria": "Hora de Comer", "edad": "0-3 meses", "precio": 34.9, "imagen": ""}, {"nombre": "Calientabiberones", "descripcion": "Calienta la leche a la temperatura justa.", "categoria": "Hora de Comer", "edad": "0-3 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Trona de viaje plegable", "descripcion": "Se ajusta a cualquier silla y cabe en el bolso.", "categoria": "Hora de Comer", "edad": "6-12 meses", "precio": 44.9, "imagen": ""}, {"nombre": "Vajilla de bambú", "descripcion": "Plato, bol, vaso y cubiertos a juego.", "categoria": "Hora de Comer", "edad": "12-18 meses", "precio": 32.9, "imagen": ""}, {"nombre": "Robot para papillas", "descripcion": "Cocina al vapor y tritura sus purés.", "categoria": "Hora de Comer", "edad": "6-12 meses", "precio": 119.0, "imagen": ""}, {"nombre": "Trona evolutiva de madera", "descripcion": "Crece con él: de trona a silla.", "categoria": "Hora de Comer", "edad": "6-12 meses", "precio": 149.0, "imagen": ""}, {"nombre": "Sacaleches eléctrico", "descripcion": "Silencioso y fácil de llevar.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 99.0, "imagen": ""}, {"nombre": "Bodies de dormir", "descripcion": "Algodón suave para dormir cómodo.", "categoria": "Hora de dormir", "edad": "0-3 meses", "precio": 18.9, "imagen": ""}, {"nombre": "Saco de dormir de verano", "descripcion": "Fresco y ligero para las noches de calor.", "categoria": "Hora de dormir", "edad": "3-6 meses", "precio": 24.9, "imagen": ""}, {"nombre": "Luz quitamiedos de estrellas", "descripcion": "Luz suave que se apaga sola.", "categoria": "Hora de dormir", "edad": "6-12 meses", "precio": 19.9, "imagen": ""}, {"nombre": "Nido reductor de cuna", "descripcion": "Le recoge para que se sienta abrazado.", "categoria": "Hora de dormir", "edad": "0-3 meses", "precio": 59.0, "imagen": ""}, {"nombre": "Proyector de estrellas con música", "descripcion": "Estrellas en el techo y nanas para dormir.", "categoria": "Hora de dormir", "edad": "3-6 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Saco de dormir de invierno", "descripcion": "Abriga toda la noche sin mantas.", "categoria": "Hora de dormir", "edad": "6-12 meses", "precio": 49.9, "imagen": ""}, {"nombre": "Vigilabebés con cámara", "descripcion": "Le ves y le oyes desde otra habitación.", "categoria": "Hora de dormir", "edad": "0-3 meses", "precio": 99.0, "imagen": ""}, {"nombre": "Cuna de colecho", "descripcion": "Se acopla a la cama para tenerle cerca.", "categoria": "Hora de dormir", "edad": "0-3 meses", "precio": 179.0, "imagen": ""}, {"nombre": "Máquina de ruido blanco y luz", "descripcion": "Sonidos relajantes y luz suave para dormir.", "categoria": "Hora de dormir", "edad": "3-6 meses", "precio": 74.9, "imagen": ""}, {"nombre": "Letras de madera con su nombre", "descripcion": "Para decorar la puerta o la pared.", "categoria": "Deco", "edad": "0-3 meses", "precio": 19.9, "imagen": ""}, {"nombre": "Móvil de fieltro para la cuna", "descripcion": "Animalitos de fieltro que giran suavemente.", "categoria": "Deco", "edad": "0-3 meses", "precio": 24.9, "imagen": ""}, {"nombre": "Vinilos de animales", "descripcion": "Para decorar su pared sin hacer agujeros.", "categoria": "Deco", "edad": "18+ meses", "precio": 16.9, "imagen": ""}, {"nombre": "Lámpara de nube", "descripcion": "Luz cálida con forma de nube.", "categoria": "Deco", "edad": "6-12 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Cuadro de su nacimiento", "descripcion": "Con su nombre, fecha, peso y altura.", "categoria": "Deco", "edad": "0-3 meses", "precio": 34.9, "imagen": ""}, {"nombre": "Estantería de cuentos", "descripcion": "Con las portadas a la vista para que elija.", "categoria": "Deco", "edad": "18+ meses", "precio": 49.9, "imagen": ""}, {"nombre": "Butaca infantil", "descripcion": "Su primer sillón, a su medida.", "categoria": "Deco", "edad": "18+ meses", "precio": 89.0, "imagen": ""}, {"nombre": "Alfombra redonda de algodón", "descripcion": "Alfombra grande y suave para su cuarto.", "categoria": "Deco", "edad": "6-12 meses", "precio": 79.9, "imagen": ""}, {"nombre": "Cesta de mimbre XL", "descripcion": "Para guardar juguetes y mantas.", "categoria": "Deco", "edad": "3-6 meses", "precio": 72.0, "imagen": ""}, {"nombre": "Toallitas", "descripcion": "Toallitas húmedas para cada cambio de pañal.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 12.98, "imagen": ""}, {"nombre": "Contenedor de pañales", "descripcion": "Guarda los pañales usados sin que haya olores.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 14.98, "imagen": ""}, {"nombre": "Pack de pañales", "descripcion": "Pañales para el día a día. Dinos la marca y la talla que usáis.", "categoria": "Pañales", "edad": "6-12 meses", "precio": 32.09, "imagen": "img/panales.jpg"}, {"nombre": "Contenedor de pañales con recambios", "descripcion": "Contenedor antiolores con cartuchos de recambio.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 34.99, "imagen": ""}, {"nombre": "Pañales para un mes", "descripcion": "Pañales y toallitas para todo un mes. Dinos la marca y la talla que usáis.", "categoria": "Pañales", "edad": "6-12 meses", "precio": 53.0, "imagen": "img/panales.jpg"}, {"nombre": "Toallitas para varios meses", "descripcion": "Muchos paquetes de toallitas húmedas para meses de cambios.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 46.85, "imagen": ""}, {"nombre": "Recambios para contenedor de pañales", "descripcion": "Cartuchos de recambio para el contenedor. Dinos qué modelo tenéis.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 42.9, "imagen": ""}, {"nombre": "Aspirador nasal manual", "descripcion": "Para quitarle los mocos de forma suave.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 8.95, "imagen": ""}, {"nombre": "Gel y champú de bebé", "descripcion": "Sin lágrimas, para el cuerpo y el pelo.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 9.9, "imagen": ""}, {"nombre": "Crema del pañal", "descripcion": "Protege y calma la piel del culito.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 7.95, "imagen": ""}, {"nombre": "Set de cepillos de madera", "descripcion": "Cepillo, peine y esponja de madera natural en un estuche.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 32.9, "imagen": ""}, {"nombre": "Set de gel, champú y crema", "descripcion": "Lote de higiene para el día a día.", "categoria": "Cuidado y Baño", "edad": "0-3 meses", "precio": 38.9, "imagen": ""}, {"nombre": "Aspirador nasal eléctrico de sobremesa", "descripcion": "Más potente, para resfriados y mocos difíciles.", "categoria": "Cuidado y Baño", "edad": "3-6 meses", "precio": 79.9, "imagen": ""}, {"nombre": "Discos de lactancia lavables", "descripcion": "Absorben bien y se lavan a máquina.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 14.9, "imagen": ""}, {"nombre": "Crema de lanolina para pezones", "descripcion": "Alivia y protege durante la lactancia.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 11.9, "imagen": ""}, {"nombre": "Bolsas para leche materna", "descripcion": "Para guardar y congelar la leche.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 12.9, "imagen": ""}, {"nombre": "Cojín de lactancia", "descripcion": "Para dar el pecho o el biberón más cómoda.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 39.9, "imagen": ""}, {"nombre": "Sujetadores de lactancia", "descripcion": "Se abren con una mano y no aprietan.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 34.9, "imagen": ""}, {"nombre": "Sacaleches manual", "descripcion": "Ligero y silencioso, para usar en cualquier sitio.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 32.9, "imagen": ""}, {"nombre": "Sacaleches doble manos libres", "descripcion": "Se lleva dentro del sujetador, sin cables.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 149.0, "imagen": ""}, {"nombre": "Kit de posparto y lactancia", "descripcion": "Cremas, discos, almohadilla de frío y bolsas para los primeros días.", "categoria": "Maternidad y lactancia", "edad": "0-3 meses", "precio": 79.9, "imagen": ""}, {"nombre": "Pack de pañales", "descripcion": "Pañales para el día a día. Dinos la marca y la talla que usáis.", "categoria": "Pañales", "edad": "0-3 meses", "precio": 22.48, "imagen": "img/panales.jpg"}]/*END*/;
+
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const demo = !P.has('de');
+const from = (P.get('de') || 'Marta').slice(0, 40);
+const para = (P.get('para') || 'Lucía').slice(0, 40);
+let [min, max] = (P.get('rango') || '30-70').split('-').map(Number);
+let cat = '', age = '', chosen = null;
+const AGES = ['0-3 meses', '3-6 meses', '6-12 meses', '12-18 meses', '18+ meses'];
+// Orden de las categorías en los botones (solo salen las que tienen productos en el presupuesto)
+const ORDER = ['Pañales', 'Chupetes y Chupeteros', 'Toallas y Capas', 'Mantas, Arrullos y Muselinas', 'Mordedores y Sonajeros', 'Alfombras y Gimnasios', 'Peluches y Doudous', 'Juguetes', 'Cuidado y Baño', 'Hora de Comer', 'Hora de dormir', 'Maternidad y lactancia', 'Deco', 'Ropa'];
+
+$('from').textContent = from;
+document.querySelectorAll('.from').forEach(e => e.textContent = from);
+if (demo) { $('demo').hidden = false; $('d-para').textContent = para; $('demo-note').hidden = false; }
+
+const COLORS = ['#e3ebff', '#ffe6ec', '#fff3cc', '#e3f5ea', '#f0e6ff', '#e2f3f6'];
+const ART = p => {
+  const n = p.nombre.toLowerCase();
+  if (/pañal|toallita/.test(n)) return 'diaper';
+  if (/peluche|nutria|osito|granja/.test(n)) return 'bear';
+  if (/mono|saco|body/.test(n)) return 'body';
+  if (/canastilla|cesta|kit/.test(n)) return 'box';
+  if (/triciclo|bici|patinete/.test(n)) return 'trike';
+  return { 'Pañales': 'diaper', 'Cuidado y Baño': 'diaper', 'Maternidad y lactancia': 'body', 'Ropa': 'body', 'Hora de dormir': 'bear', 'Peluches y Doudous': 'bear', 'Mantas, Arrullos y Muselinas': 'body', 'Toallas y Capas': 'body', 'Deco': 'box' }[p.categoria] || 'rings';
+};
+const pic = (p, i) => p.imagen
+  ? `<img src="${esc(p.imagen)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElementNS('http://www.w3.org/2000/svg','svg'),{innerHTML:'<use href=&quot;#${ART(p)}&quot;/>'}))">`
+  : `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#${ART(p)}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+// Solo los productos del presupuesto. El precio nunca se pinta.
+const inRange = () => PRODUCTS.filter(p => p.precio > min && p.precio <= max);
+
+function render() {
+  const list = inRange();
+  const q = norm($('q').value.trim());
+  const match = p => !q || norm(p.nombre + ' ' + p.descripcion + ' ' + p.categoria).includes(q);
+  const byAge = list.filter(p => match(p) && (!age || p.edad === age));
+  const byCat = list.filter(p => match(p) && (!cat || p.categoria === cat));
+  const have = new Set(list.map(p => p.categoria).filter(Boolean));
+  const cats = [...ORDER.filter(c => have.has(c)), ...[...have].filter(c => !ORDER.includes(c))];
+  const ages = AGES.filter(a => list.some(p => p.edad === a));
+  if (cat && !have.has(cat)) cat = '';
+  if (age && !ages.includes(age)) age = '';
+  const opt = (v, label, n, cur) => `<button type="button" role="menuitemradio" aria-checked="${v === cur}" data-v="${esc(v)}">${esc(label)} <small>${n}</small></button>`;
+  $('m-cat').innerHTML = opt('', 'Todas las colecciones', byAge.length, cat) + cats.map(c => [c, byAge.filter(p => p.categoria === c).length]).filter(([c, n]) => n || c === cat).map(([c, n]) => opt(c, c, n, cat)).join('');
+  $('m-age').innerHTML = opt('', 'Todas las edades', byCat.length, age) + ages.map(a => [a, byCat.filter(p => p.edad === a).length]).filter(([a, n]) => n || a === age).map(([a, n]) => opt(a, a, n, age)).join('');
+  $('b-cat').firstChild.textContent = cat || 'Colecciones'; $('b-cat').classList.toggle('on', !!cat);
+  $('b-age').firstChild.textContent = age || 'Edad'; $('b-age').classList.toggle('on', !!age);
+  $('clear').hidden = !cat && !age;
+  const shown = list.filter(p => match(p) && (!cat || p.categoria === cat) && (!age || p.edad === age));
+  $('count').textContent = shown.length ? `${shown.length} ${shown.length === 1 ? 'regalo' : 'regalos'} para elegir` : '';
+  $('grid').innerHTML = shown.length ? shown.map(p => {
+    const i = PRODUCTS.indexOf(p);
+    return `<article class="card${chosen === i ? ' on' : ''}" data-i="${i}">
+      <div class="pic" style="--bgc:${COLORS[i % COLORS.length]}">${pic(p, i)}</div>
+      <span class="tick" aria-hidden="true"><svg><use href="#ok"/></svg></span>
+      <div class="info"><div class="tags">${p.categoria ? `<span class="tag">${esc(p.categoria)}</span>` : ''}${p.edad ? `<span class="age">${esc(p.edad)}</span>` : ''}</div><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p>
+      <div class="pick"><button type="button" aria-pressed="${chosen === i}">${chosen === i ? 'Elegido' : 'Elegir este'}</button></div></div>
+    </article>`;
+  }).join('') : `<div class="empty"><b>No hemos encontrado nada</b>Prueba con otra palabra o quita los filtros.</div>`;
+  $('grid').style.display = shown.length ? '' : 'block';
+  const c = PRODUCTS[chosen];
+  $('bar').classList.toggle('show', chosen !== null);
+  if (c) $('bar-name').textContent = c.nombre;
+}
+
+// Desplegables de filtros
+const menus = [['b-cat', 'm-cat', v => cat = v], ['b-age', 'm-age', v => age = v]];
+const closeAll = () => menus.forEach(([b, m]) => { $(m).hidden = true; $(b).setAttribute('aria-expanded', 'false'); });
+menus.forEach(([b, m, set]) => {
+  $(b).onclick = e => { e.stopPropagation(); const open = $(m).hidden; closeAll(); $(m).hidden = !open; $(b).setAttribute('aria-expanded', open); };
+  $(m).onclick = e => { const o = e.target.closest('button'); if (!o) return; set(o.dataset.v); closeAll(); render(); $(b).focus(); };
+});
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+$('clear').onclick = () => { cat = ''; age = ''; render(); };
+$('search').onsubmit = e => { e.preventDefault(); $('q').blur(); render(); };
+$('q').oninput = render;
+$('grid').onclick = e => {
+  const b = e.target.closest('.pick button'); if (!b) return;
+  const i = +b.closest('.card').dataset.i;
+  chosen = chosen === i ? null : i; render();
+};
+$('confirm').onclick = () => {
+  const p = PRODUCTS[chosen];
+  $('dlg-name').textContent = p.nombre;
+  $('dlg-pic').innerHTML = pic(p, chosen); $('dlg-pic').style.setProperty('--bgc', COLORS[chosen % COLORS.length]);
+  $('det').value = ''; $('dlg').classList.remove('sent'); $('dlg').showModal();
+};
+$('no').onclick = () => $('dlg').close();
+$('yes').onclick = () => {
+  const det = $('det').value.trim();
+  $('mydet').hidden = !det; $('mydet').textContent = det ? 'Tus detalles: ' + det : '';
+  $('dlg').classList.add('sent'); /* Con servidor: aquí se avisa a quien regala por email, con el producto y los detalles. */
+};
+$('back').onclick = () => $('dlg').close();
+$('d-range').onchange = e => { [min, max] = e.target.value.split('-').map(Number); chosen = null; render(); };
+if (P.get('rango')) $('d-range').value = P.get('rango');
+render();
+</script>
+</body>
+</html>

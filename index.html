@@ -187,16 +187,6 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0}
 #range{background:var(--lav2);border:2px solid var(--lav);border-radius:22px;padding:18px}#range legend{float:left;width:100%;font:700 19px/1.3 Poppins,sans-serif}#range .hint{clear:both;padding-top:2px;margin-bottom:14px}#range .e{display:block;margin-top:10px}#range .e:empty{display:none}
 .r label{background:#fff}.sum{display:block;margin:14px -18px -18px;padding:12px 18px;background:var(--lav);border-radius:0 0 19px 19px;text-align:center;font-size:15px;color:var(--ink)}.sum b{color:var(--deep);white-space:nowrap}
 @media(max-width:560px){#range{padding:16px 12px}.sum{margin:12px -12px -16px;padding:11px 10px}.r{gap:7px;grid-template-columns:1fr 1fr 1.22fr}.r label{padding-inline:0}.r label b{font-size:15.500px}.r label span{font-size:13px}}
-.sl{margin-top:16px}.sl-t{font-size:15px;font-weight:600}
-.sl-e{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
-.slide{--w:calc(100% - 28px);position:relative;height:44px}.slide:before,.slide:after{content:"";position:absolute;top:19px;height:6px;border-radius:6px;left:0;right:0;background:#c9cfee}
-.slide:after{left:calc(14px + var(--w)*var(--a));right:calc(14px + var(--w)*(1 - var(--b)));background:#a9b0c8}.slide.set:after{background:var(--blue)}
-.slide input{position:absolute;z-index:1;inset:0;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;pointer-events:none;outline:0}
-.slide input::-webkit-slider-runnable-track{height:44px;background:none}.slide input::-moz-range-track{background:none}
-.slide input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;margin-top:8px;border-radius:50%;border:3px solid #8b8e9c;background:#fff;box-shadow:0 2px 6px #1f2a5a33;cursor:grab;touch-action:pan-y}
-.slide input::-moz-range-thumb{box-sizing:border-box;pointer-events:auto;width:28px;height:28px;border-radius:50%;border:3px solid #8b8e9c;background:#fff;box-shadow:0 2px 6px #1f2a5a33;cursor:grab;touch-action:pan-y}
-.slide.set input::-webkit-slider-thumb{border-color:var(--blue)}.slide.set input::-moz-range-thumb{border-color:var(--blue)}
-.slide input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--deep);outline-offset:2px}.slide input:focus-visible::-moz-range-thumb{outline:3px solid var(--deep);outline-offset:2px}
 @media(max-width:350px){.r label b{font-size:13px;letter-spacing:-.03em}.r label span{font-size:12px}}
 .r .gift{align-self:end;width:auto}.r .tick{position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;display:none;place-items:center}.r .tick svg{width:12px;height:12px}.r :checked~.tick{display:grid}.r :checked~b{color:var(--deep)}
 .r input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
@@ -392,7 +382,7 @@ h1 #quien{display:inline-block;color:var(--blue);white-space:nowrap;transition:w
 <div class="f"><label for="email">Tu email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email"><span class="e" id="e-email"></span></div>
 <div class="f"><label for="mother">Nombre de la persona a la que envías el catálogo de regalos</label><input id="mother" name="mother" autocomplete="off" maxlength="80" placeholder="Lucía, o Lucía y Pablo" aria-describedby="e-mother"><span class="e" id="e-mother"></span></div>
 <fieldset id="range" aria-describedby="range-hint e-range"><legend>¿Cuánto quieres gastar?</legend><p class="only big" id="range-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg><span><b>Solo lo ves tú.</b> Ella no verá ni este importe ni ningún precio.</span></p><div class="r" id="ranges"></div>
-<div class="sl"><div class="sl-t">O ajusta tu rango</div><div class="slide" id="slide"><input type="range" id="lo" min="0" max="200" step="5" value="30" aria-label="Precio mínimo"><input type="range" id="hi" min="0" max="200" step="5" value="70" aria-label="Precio máximo"></div><div class="sl-e" aria-hidden="true"><span>0 €</span><span>200 €</span></div></div><span class="e" id="e-range"></span><output class="sum" id="range-out" for="lo hi"></output></fieldset>
+<span class="e" id="e-range"></span><output class="sum" id="range-out"></output></fieldset>
 <div class="f to">
 <div class="path" aria-hidden="true"><span><i>Tú</i>Envías</span><svg viewBox="0 0 100 100"><use href="#box"/></svg><span class="her"><i id="to-ini">?</i><em id="to-name">Recibe</em></span></div>
 <label for="phone" id="to-label">WhatsApp de la persona que recibirá el catálogo</label>
@@ -408,7 +398,7 @@ h1 #quien{display:inline-block;color:var(--blue);white-space:nowrap;transition:w
 <a class="btn wide wa" id="wa" target="_blank" rel="noopener">Compartir por WhatsApp</a>
 <figure class="chat"><figcaption>Este es tu mensaje</figcaption><div class="bub"><span id="c-msg"></span><span class="lnk" id="c-url"></span></div></figure>
 <div id="desk" hidden><svg id="qr" role="img" aria-label="Código QR que abre WhatsApp en tu móvil con el mensaje escrito"></svg><div><h3>Escanéalo con tu móvil</h3><p>Apunta con la cámara y se abrirá el chat de <b id="qr-name"></b> con el mensaje ya escrito. Tú solo dale a enviar.</p></div></div>
-<p class="demo" id="demo">Versión de prueba: el enlace del mensaje es de ejemplo y todavía no se envía el email de confirmación.</p>
+<p class="demo" id="demo">Versión de prueba: todavía no te enviamos el email de confirmación ni el aviso cuando elija.</p>
 <button class="two wide" id="again" type="button">Enviar otro catálogo</button>
 </div>
 </div>
@@ -421,8 +411,9 @@ h1 #quien{display:inline-block;color:var(--blue);white-space:nowrap;transition:w
 // CONFIGURACIÓN. Al conectar el servidor, pon su URL en API.
 // Recibe el catálogo por POST, envía el email de confirmación y responde { "url": "https://…" }.
 const API = '';
-const CARD_BASE = 'https://tudominio.es/t/';
-const TOP = 200; // tope de la barra, en euros
+// Mientras no haya servidor, el enlace abre el catálogo con los datos en la propia dirección.
+const CATALOG = 'https://oscarmonterdecamachoia-web.github.io/regalito-bebe/catalogo/';
+const TOP = 200; // tope del rango más alto, en euros
 const RANGES = [
   {id:'detalle', name:'Detalle', label:'Hasta 30 €', min:0, max:30, size:30},
   {id:'regalo', name:'Regalo', label:'30 a 70 €', min:30, max:70, size:45},
@@ -434,24 +425,13 @@ const sheet = $('sheet'), form = $('form'), done = $('done');
 
 $('ranges').innerHTML = RANGES.map(r => `<label for="r-${r.id}"><input type="radio" name="range" id="r-${r.id}" value="${r.id}"><i class="tick" aria-hidden="true"><svg><use href="#ok"/></svg></i><svg class="gift" viewBox="8 4 84 90" style="height:${r.size}px" aria-hidden="true"><use href="#box"/></svg><b>${r.name}</b><span>${r.label}</span></label>`).join('');
 
-// Barra de rango: los botones la mueven y, al moverla, se marca el botón que coincida o ninguno (rango propio)
-const lo = $('lo'), hi = $('hi'), GAP = 20;
-let picked = false;
+// Resumen del rango elegido, al pie de la caja
+const cur = () => RANGES.find(r => r.id === form.elements.range.value);
 const showRange = () => {
-  const a = +lo.value, b = +hi.value, t = a ? `de ${a} € a ${b} €` : `de hasta ${b} €`;
-  $('slide').style.setProperty('--a', a / TOP); $('slide').style.setProperty('--b', b / TOP);
-  $('slide').classList.toggle('set', picked);
-  $('range-out').innerHTML = picked ? `Le enseñaremos regalos <b>${t}</b>, sin precios` : 'Elige una opción o mueve la barra';
-  lo.setAttribute('aria-valuetext', a + ' euros'); hi.setAttribute('aria-valuetext', b + ' euros');
+  const r = cur();
+  $('range-out').innerHTML = r ? `Le enseñaremos regalos <b>${{detalle:'de hasta 30 €', regalo:'de 30 a 70 €', 'gran-regalo':'de más de 70 €'}[r.id]}</b>, sin precios` : 'Elige una opción';
 };
-const slideTo = (a, b, on) => { lo.value = a; hi.value = b; picked = on; showRange(); };
-$('ranges').addEventListener('change', e => { const r = RANGES.find(r => r.id === e.target.value); slideTo(r.min, r.max, true); if ($('e-range').textContent) check('range'); });
-[lo, hi].forEach(el => el.addEventListener('input', () => {
-  if (el === lo) lo.value = Math.min(+lo.value, hi.value - GAP); else hi.value = Math.max(+hi.value, +lo.value + GAP);
-  picked = true; showRange();
-  RANGES.forEach(r => { $('r-' + r.id).checked = r.min === +lo.value && r.max === +hi.value; });
-  if ($('e-range').textContent) check('range');
-}));
+$('ranges').addEventListener('change', () => { showRange(); if ($('e-range').textContent) check('range'); });
 showRange();
 
 // Barra flotante: aparece al pasar el hero
@@ -519,7 +499,7 @@ const CHECKS = {
   giver: () => $('giver').value.trim() ? '' : 'Escribe tu nombre.',
   email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()) ? '' : 'Escribe un email válido, como nombre@correo.com.',
   mother: () => $('mother').value.trim() ? '' : 'Escribe el nombre de quien recibe el regalo.',
-  range: () => picked ? '' : 'Elige un rango de regalo.',
+  range: () => cur() ? '' : 'Elige un rango de regalo.',
   phone: () => waNumber($('phone').value) ? '' : 'Escribe el número de quien recibirá el catálogo, como +34 612 345 678. Si es de otro país, pon su prefijo.',
   privacy: () => $('privacy').checked ? '' : 'Acepta la política de privacidad para continuar.'
 };
@@ -532,14 +512,14 @@ const showTo = () => {
   $('to-label').textContent = 'WhatsApp de ' + (n || 'la persona que recibirá el catálogo');
 };
 $('mother').addEventListener('input', showTo);
-form.addEventListener('reset', () => setTimeout(() => { showTo(); slideTo(30, 70, false); }));
+form.addEventListener('reset', () => setTimeout(() => { showTo(); showRange(); }));
 form.addEventListener('input', e => { const k = e.target.name; if (CHECKS[k] && $('e-'+k).textContent) check(k); });
 
 // Mensaje fijo de todos los catálogos
 const greet = (to, from) => `¡Enhorabuena ${to}! 🎉👶\nMe gustaría hacerte un regalo. Elige lo que más os haga falta 💌\nUn abrazo, ${from} 💙`;
 
 async function createCard(data) {
-  if (!API) return { url: CARD_BASE + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join('') };
+  if (!API) return { url: CATALOG + '?' + new URLSearchParams({ de: data.giver, para: data.mother, rango: `${data.min}-${data.max}` }) };
   const r = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
   if (!r.ok) throw new Error(r.status);
   return r.json();
@@ -549,7 +529,7 @@ form.onsubmit = async e => {
   e.preventDefault();
   const bad = Object.keys(CHECKS).filter(k => !check(k));
   if (bad.length) { (bad[0] === 'range' ? $('r-detalle') : $(bad[0])).focus(); return; }
-  const d = { giver:$('giver').value.trim(), email:$('email').value.trim(), mother:$('mother').value.trim(), message:greet($('mother').value.trim(), $('giver').value.trim()), range:form.elements.range.value || 'propio', min:+lo.value, max:+hi.value };
+  const d = { giver:$('giver').value.trim(), email:$('email').value.trim(), mother:$('mother').value.trim(), message:greet($('mother').value.trim(), $('giver').value.trim()), range:cur().id, min:cur().min, max:cur().max };
   const to = waNumber($('phone').value); // no se envía al servidor
   $('e-send').textContent = ''; $('send').disabled = true; $('send').textContent = 'Preparando…';
   try {
