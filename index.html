@@ -25,6 +25,7 @@ a{color:var(--deep)}svg{display:block}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .steps .t{overflow:visible;background:#f4f1ec}.steps .t img{width:100%;height:100%;object-fit:cover;border-radius:13px;display:block}.steps .t:not(.on) img{opacity:.92}.steps .t.on{box-shadow:0 0 0 3px var(--blue),0 8px 18px rgba(47,98,230,.25);transform:scale(1.03)}
 .steps .got{padding:0;overflow:hidden;height:118px;background:#f4f1ec}.steps .got img{width:100%;height:100%;object-fit:cover;display:block}
+.lx{position:sticky;top:0;float:right;z-index:2;width:42px;height:42px;margin:-14px -14px 4px 10px;border:0;border-radius:50%;background:#eef1fd;color:#23242c;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(35,36,44,.12)}.lx:hover{background:#dfe5fb}.lx:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.lx svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -402,7 +403,7 @@ h1 #quien{display:inline-block;color:var(--blue);white-space:nowrap;transition:w
 </div>
 </dialog>
 
-<dialog id="legal" aria-labelledby="legal-title"><h2 id="legal-title"></h2><div class="lt" data-doc="Aviso legal" hidden><h3>Quién está detrás</h3><p>Regalito bebé es un proyecto personal en fase de pruebas de Óscar Monterde Camacho. Contacto: <a href="mailto:oscar.monterde.camacho.ia@gmail.com">oscar.monterde.camacho.ia@gmail.com</a>.</p>
+<dialog id="legal" aria-labelledby="legal-title"><button type="button" class="lx" id="legal-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><h2 id="legal-title"></h2><div class="lt" data-doc="Aviso legal" hidden><h3>Quién está detrás</h3><p>Regalito bebé es un proyecto personal en fase de pruebas de Óscar Monterde Camacho. Contacto: <a href="mailto:oscar.monterde.camacho.ia@gmail.com">oscar.monterde.camacho.ia@gmail.com</a>.</p>
 <h3>Qué hace la web</h3><p>Permite crear un catálogo de regalos de bebé y enviárselo a otra persona para que elija. Es gratis. No vendemos productos ni cobramos nada: la compra se hace en la tienda, con sus precios, envíos, devoluciones y garantías.</p>
 <h3>Precios y productos</h3><p>Los precios son orientativos y pueden cambiar en la tienda. Las fotos son ilustrativas. Comprueba en la tienda que el producto es adecuado para la edad del bebé.</p>
 <h3>Enlaces a tiendas</h3><p>Hoy los enlaces no nos dan comisión. Si en el futuro la hay, lo indicaremos aquí y junto a los enlaces.</p>
@@ -483,7 +484,7 @@ sheet.addEventListener('close', () => { document.documentElement.style.overflow 
 $('close').onclick = () => sheet.close();
 sheet.onclick = e => { if (e.target === sheet) sheet.close(); };
 document.querySelectorAll('[data-legal]').forEach(b => b.onclick = () => { $('legal-title').textContent = b.dataset.legal; document.querySelectorAll('.lt').forEach(x => x.hidden = x.dataset.doc !== b.dataset.legal); $('legal').showModal(); $('legal').scrollTop = 0; });
-$('legal-close').onclick = () => $('legal').close();
+$('legal-close').onclick = $('legal-x').onclick = () => $('legal').close();
 if (new URLSearchParams(location.search).get('legal') === 'privacidad') document.querySelector('nav [data-legal="Política de privacidad"]').click();
 
 // Deja el número como lo pide wa.me: solo cifras y con prefijo. Nueve cifras sin prefijo = España.
