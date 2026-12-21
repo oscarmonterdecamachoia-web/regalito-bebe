@@ -175,7 +175,7 @@ footer b{color:#a83253}
 </section>
 </main>
 
-<footer><b>♥</b> Regalito bebé · App sin ánimo de lucro</footer>
+<footer><b>♥</b> Regalito bebé · App sin ánimo de lucro · <a href="../?legal=privacidad" target="_blank" rel="noopener" style="color:inherit">Privacidad</a></footer>
 
 <div class="bar" id="bar">
  <div class="wrap">
@@ -195,7 +195,7 @@ footer b{color:#a83253}
    <label class="det" for="dir">¿Dónde te lo enviamos? <small>Opcional</small></label>
    <textarea id="dir" rows="2" maxlength="300" autocomplete="street-address" placeholder="Calle, número, piso, código postal y ciudad"></textarea>
    <p class="err" id="err" role="alert"></p>
-   <p class="small">Se lo pasaremos a <span class="from"></span> junto con tu elección para que lo compre y te llegue a casa.</p>
+   <p class="small">Se lo pasaremos a <span class="from"></span> junto con tu elección para que lo compre y te llegue a casa. <a href="../?legal=privacidad" target="_blank" rel="noopener">Privacidad</a></p>
    <button class="btn" id="yes" type="button">Sí, elijo este</button>
    <button class="two" id="no" type="button">Seguir mirando</button>
   </div>
@@ -216,7 +216,7 @@ const PRODUCTS = /*PRODUCTS*/[{"nombre": "Alfombrilla de agua", "descripcion": "
 
 const $ = id => document.getElementById(id);
 // CONFIGURACIÓN. URL del servidor (Google Apps Script). Vacío = sin avisos.
-const API = '';
+const API = 'https://script.google.com/macros/s/AKfycbwuv3Fs21VN-yMSKPsqh6q2gUEsuo4HdhaCjyqvUzwSYJaQ89eDQ3bVVN-BiduqEXql/exec';
 const P = new URLSearchParams(location.search);
 const CID = P.get('c');
 const demo = !P.has('de') && !CID;
@@ -341,7 +341,7 @@ $('d-range').onchange = e => { [min, max] = e.target.value.split('-').map(Number
 if (P.get('rango')) $('d-range').value = P.get('rango');
 if (API && CID) {
   $('grid').innerHTML = '<div class="empty">Cargando regalos…</div>'; $('grid').style.display = 'block';
-  fetch(API + '?accion=ver&c=' + encodeURIComponent(CID)).then(r => r.json()).then(d => {
+  fetch(API + '?accion=ver&id=' + encodeURIComponent(CID)).then(r => r.json()).then(d => {
     if (d.error) throw new Error(d.error);
     from = String(d.de).slice(0, 40); para = String(d.para).slice(0, 40); min = +d.min; max = +d.max; names();
     if (d.comprado) return bought();
