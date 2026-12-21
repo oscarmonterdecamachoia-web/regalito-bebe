@@ -150,7 +150,7 @@ footer nav>*{min-height:44px;display:inline-flex;align-items:center}
 <details name="faq"><summary>¿En qué tiendas compro?<i><svg aria-hidden="true"><use href="#go"/></svg></i></summary><p>En tiendas online externas. Antes de pagar verás qué tienda vende el producto. El pago, el envío y las devoluciones los gestiona la tienda: nosotros no cobramos nada ni vemos los datos de tu tarjeta bancaria.</p></details>
 <details name="faq"><summary>¿Qué pasa si el precio cambia?<i><svg aria-hidden="true"><use href="#go"/></svg></i></summary><p>El precio válido es siempre el que marca la tienda cuando compras. Si ha subido por encima de tu rango, tú decides: puedes comprarlo igualmente o pedir que elijan otro. Enviar el catálogo no te obliga a comprar.</p></details>
 <details name="faq"><summary>¿Cómo sé a quién se dona?<i><svg aria-hidden="true"><use href="#go"/></svg></i></summary><p>Todavía no hemos recibido comisiones ni hecho donaciones. Cuando las haya, publicaremos en esta web cuánto hemos ingresado, qué gastos hemos cubierto y qué entidad ha recibido cada donación.</p></details>
-<details name="faq"><summary>¿Qué datos guardáis y por cuánto tiempo?<i><svg aria-hidden="true"><use href="#go"/></svg></i></summary><p>Tu nombre, tu email, el nombre de quien recibe el regalo y el rango elegido. Los usamos solo para crear el catálogo y avisarte, y los borramos a los 6 meses. El número de WhatsApp al que envías el catálogo no lo guardamos. Puedes pedirnos que los borremos antes.</p></details>
+<details name="faq"><summary>¿Qué datos guardáis y por cuánto tiempo?<i><svg aria-hidden="true"><use href="#go"/></svg></i></summary><p>Tu nombre, tu email, el nombre de quien recibe el regalo, el rango elegido y el regalo que elige. Si ella quiere, también la dirección de envío, que solo te mandamos a ti. Los usamos solo para crear el catálogo y avisarte, y los borramos a los 6 meses. El número de WhatsApp al que envías el catálogo no lo guardamos. Puedes pedirnos que los borremos antes.</p></details>
 </div>
 </section>
 </main>
@@ -409,7 +409,7 @@ h1 #quien{display:inline-block;color:var(--blue);white-space:nowrap;transition:w
 <script>
 {
 // CONFIGURACIÓN. Al conectar el servidor, pon su URL en API.
-// Recibe el catálogo por POST, envía el email de confirmación y responde { "url": "https://…" }.
+// Google Apps Script: recibe el catálogo, envía el email de confirmación y responde { "url": "https://…" }.
 const API = '';
 // Mientras no haya servidor, el enlace abre el catálogo con los datos en la propia dirección.
 const CATALOG = 'https://oscarmonterdecamachoia-web.github.io/regalito-bebe/catalogo/';
@@ -520,9 +520,9 @@ const greet = (to, from) => `¡Enhorabuena ${to}! 🎉👶\nMe gustaría hacerte
 
 async function createCard(data) {
   if (!API) return { url: CATALOG + '?' + new URLSearchParams({ de: data.giver, para: data.mother, rango: `${data.min}-${data.max}` }) };
-  const r = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
+  const r = await (await fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ accion:'crear', ...data }) })).json();
+  if (r.error || !r.url) throw new Error(r.error);
+  return r;
 }
 
 form.onsubmit = async e => {
