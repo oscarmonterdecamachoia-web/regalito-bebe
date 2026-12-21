@@ -384,11 +384,6 @@ h1 #quien{display:inline-block;color:var(--blue);white-space:nowrap;transition:w
 <div class="f"><label for="mother">Nombre de la persona a la que envías el catálogo de regalos</label><input id="mother" name="mother" autocomplete="off" maxlength="80" placeholder="Lucía, o Lucía y Pablo" aria-describedby="e-mother"><span class="e" id="e-mother"></span></div>
 <fieldset id="range" aria-describedby="range-hint e-range"><legend>¿Cuánto quieres gastar?</legend><p class="only big" id="range-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg><span><b>Solo lo ves tú.</b> Ella no verá ni este importe ni ningún precio.</span></p><div class="r" id="ranges"></div>
 <span class="e" id="e-range"></span><output class="sum" id="range-out"></output></fieldset>
-<div class="f to">
-<div class="path" aria-hidden="true"><span><i>Tú</i>Envías</span><svg viewBox="0 0 100 100"><use href="#box"/></svg><span class="her"><i id="to-ini">?</i><em id="to-name">Recibe</em></span></div>
-<label for="phone" id="to-label">WhatsApp de la persona que recibirá el catálogo</label>
-<strong class="no" id="phone-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3.500v.1M12 3 2.500 20h19Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>No pongas tu número</strong>
-<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="+34 612 345 678" aria-describedby="phone-no phone-hint e-phone"><span class="hint" id="phone-hint">No lo guardamos. Si no pones prefijo, usamos +34 (España).</span><span class="e" id="e-phone"></span></div>
 <div><div class="ck"><input type="checkbox" id="privacy" name="privacy" aria-describedby="e-privacy"><label for="privacy">He leído y acepto la <button type="button" class="link" data-legal="Política de privacidad">política de privacidad</button>.</label></div><span class="e" id="e-privacy"></span></div>
 <button class="btn wide" id="send">Continuar</button>
 <p class="nopay"><b>Ahora no pagas nada.</b> Pagarás en la tienda, cuando compres el regalo elegido.</p>
@@ -516,19 +511,12 @@ const CHECKS = {
   email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()) ? '' : 'Escribe un email válido, como nombre@correo.com.',
   mother: () => $('mother').value.trim() ? '' : 'Escribe el nombre de quien recibe el regalo.',
   range: () => cur() ? '' : 'Elige un rango de regalo.',
-  phone: () => waNumber($('phone').value) ? '' : 'Escribe el número de quien recibirá el catálogo, como +34 612 345 678. Si es de otro país, pon su prefijo.',
   privacy: () => $('privacy').checked ? '' : 'Acepta la política de privacidad para continuar.'
 };
 const check = k => { const m = CHECKS[k](); $('e-'+k).textContent = m; if (k !== 'range') $(k).setAttribute('aria-invalid', !!m); return !m; };
 // El bloque de WhatsApp usa el nombre de quien recibe, para que nadie ponga su propio número
-const showTo = () => {
-  const n = $('mother').value.trim();
-  $('to-ini').textContent = n ? n[0].toUpperCase() : '?';
-  $('to-name').textContent = n || 'Recibe';
-  $('to-label').textContent = 'WhatsApp de ' + (n || 'la persona que recibirá el catálogo');
-};
-$('mother').addEventListener('input', showTo);
-form.addEventListener('reset', () => setTimeout(() => { showTo(); showRange(); }));
+
+form.addEventListener('reset', () => setTimeout(() => { showRange(); }));
 form.addEventListener('input', e => { const k = e.target.name; if (CHECKS[k] && $('e-'+k).textContent) check(k); });
 
 // Mensaje fijo de todos los catálogos
@@ -546,7 +534,6 @@ form.onsubmit = async e => {
   const bad = Object.keys(CHECKS).filter(k => !check(k));
   if (bad.length) { (bad[0] === 'range' ? $('r-detalle') : $(bad[0])).focus(); return; }
   const d = { giver:$('giver').value.trim(), email:$('email').value.trim(), mother:$('mother').value.trim(), message:greet($('mother').value.trim(), $('giver').value.trim()), range:cur().id, min:cur().min, max:cur().max };
-  const to = waNumber($('phone').value); // no se envía al servidor
   $('e-send').textContent = ''; $('send').disabled = true; $('send').textContent = 'Preparando…';
   try {
     const { url } = await createCard(d);
@@ -554,10 +541,10 @@ form.onsubmit = async e => {
     $('c-msg').textContent = d.message;
     $('c-url').textContent = '👉 ' + url.replace('https://', '');
     const mail = API ? ` Te hemos mandado una copia a ${d.email}.` : '';
-    $('sent').textContent = (mobile ? 'Se abrirá WhatsApp con el mensaje ya escrito. Tú solo dale a enviar.' : 'Por WhatsApp, desde tu móvil o desde este ordenador.') + mail;
-    $('wa').href = WA + '?phone=' + to + '&text=' + encodeURIComponent(d.message + '\n\n👉 ' + url);
+    $('sent').textContent = (mobile ? `Se abrirá WhatsApp con el mensaje ya escrito. Elige a ${d.mother} en tus contactos y dale a enviar.` : 'Por WhatsApp, desde tu móvil o desde este ordenador.') + mail;
+    $('wa').href = WA + '?text=' + encodeURIComponent(d.message + '\n\n👉 ' + url);
     $('wa').textContent = mobile ? 'Enviar por WhatsApp a ' + d.mother : 'O ábrelo en WhatsApp Web';
-    if (!mobile) { $('qr-name').textContent = d.mother; $('desk').hidden = false; done.classList.add('pc'); drawQR('https://wa.me/' + to + '?text=' + encodeURIComponent(d.message + '\n\n👉 ' + url)).catch(() => { $('desk').hidden = true; done.classList.remove('pc'); $('wa').textContent = 'Enviar con WhatsApp Web'; }); }
+    if (!mobile) { $('qr-name').textContent = d.mother; $('desk').hidden = false; done.classList.add('pc'); drawQR('https://wa.me/?text=' + encodeURIComponent(d.message + '\n\n👉 ' + url)).catch(() => { $('desk').hidden = true; done.classList.remove('pc'); $('wa').textContent = 'Enviar con WhatsApp Web'; }); }
     $('demo').hidden = !!API;
     form.reset(); view(true); $('sheet-title').focus();
   } catch { $('e-send').textContent = 'No hemos podido crear el catálogo. Inténtalo de nuevo.'; }
