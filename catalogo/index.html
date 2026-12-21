@@ -161,12 +161,12 @@ footer b{color:#a83253}
 </section>
 
 <section class="panel find" aria-labelledby="find-t">
- <h2 id="find-t">Buscador de regalos</h2>
- <form class="search" id="search" role="search">
+ <h2 id="find-t">Catálogo de regalos</h2>
+ <form class="search" id="search" role="search" hidden>
   <input id="q" type="search" placeholder="Buscar regalos: peluche, pañales…" aria-label="Buscar regalos" autocomplete="off">
   <button type="submit" aria-label="Buscar"><svg aria-hidden="true"><use href="#search"/></svg></button>
  </form>
- <div class="filters">
+ <div class="filters" hidden>
   <div class="dd"><button type="button" class="fbtn" id="b-cat" aria-expanded="false" aria-controls="m-cat"><span>Colecciones</span><svg aria-hidden="true"><use href="#caret"/></svg></button><div class="menu" id="m-cat" hidden></div></div>
   <div class="dd"><button type="button" class="fbtn" id="b-age" aria-expanded="false" aria-controls="m-age"><span>Edad</span><svg aria-hidden="true"><use href="#caret"/></svg></button><div class="menu right" id="m-age" hidden></div></div>
   <button type="button" class="clear" id="clear" hidden>Quitar filtros</button>
@@ -346,6 +346,11 @@ if (API && CID) {
   fetch(API + '?accion=ver&id=' + encodeURIComponent(CID)).then(r => r.json()).then(d => {
     if (d.error) throw new Error(d.error);
     from = String(d.de).slice(0, 40); para = String(d.para).slice(0, 40); min = +d.min; max = +d.max; names();
+    // Productos en directo desde la hoja (sin precios). Si no llegan, se usan los de la página.
+    if (Array.isArray(d.productos) && d.productos.length) {
+      const art = Object.fromEntries(PRODUCTS.map(p => [p.nombre, p.art]));
+      PRODUCTS.splice(0, PRODUCTS.length, ...d.productos.map(p => ({ ...p, art: art[p.nombre] || '', precio: max })));
+    }
     if (d.comprado) return bought();
     render();
     if (d.elegido) showPrev(d.elegido);
