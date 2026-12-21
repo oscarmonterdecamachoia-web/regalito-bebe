@@ -193,8 +193,8 @@ footer b{color:#a83253}
    <p><b id="dlg-name"></b></p>
    <label class="det" for="det">¿Quieres añadir algún detalle? <small>Opcional</small></label>
    <textarea id="det" rows="3" maxlength="300" placeholder="Por ejemplo: la marca que usáis, la talla, el color o el modelo"></textarea>
-   <label class="det" for="dir">¿Dónde te lo enviamos? <small>Opcional</small></label>
-   <textarea id="dir" rows="2" maxlength="300" autocomplete="street-address" placeholder="Calle, número, piso, código postal y ciudad"></textarea>
+   <label class="det" for="dir">¿Dónde te lo enviamos?</label>
+   <textarea id="dir" rows="2" maxlength="300" required autocomplete="street-address" placeholder="Calle, número, piso, código postal y ciudad"></textarea>
    <p class="err" id="err" role="alert"></p>
    <p class="small">Se lo pasaremos a <span class="from"></span> junto con tu elección para que lo compre y te llegue a casa. <a href="../?legal=privacidad" target="_blank" rel="noopener">Privacidad</a></p>
    <button class="btn" id="yes" type="button">Sí, elijo este</button>
@@ -314,6 +314,7 @@ $('confirm').onclick = () => {
 $('no').onclick = () => $('dlg').close();
 $('yes').onclick = async () => {
   const det = $('det').value.trim(), dir = $('dir').value.trim(), p = PRODUCTS[chosen];
+  if (!dir) { $('err').textContent = 'Escribe la dirección para que te llegue el regalo.'; $('dir').focus(); return; }
   if (API && CID) {
     $('yes').disabled = true; $('yes').textContent = 'Enviando…'; $('err').textContent = '';
     try {
