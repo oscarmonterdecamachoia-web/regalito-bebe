@@ -216,7 +216,7 @@ const PRODUCTS = /*PRODUCTS*/[{"nombre": "Alfombrilla de agua", "descripcion": "
 
 const $ = id => document.getElementById(id);
 // CONFIGURACIÓN. URL del servidor (Google Apps Script). Vacío = sin avisos.
-const API = '';
+const API = 'https://script.google.com/macros/s/AKfycbyaWt2hdrUGQt2HOudAfaAQ08hS7qGXzyMWseYsirYVkZ9JdUEH2jRZM38d7YzH9eEX/exec';
 const P = new URLSearchParams(location.search);
 const CID = P.get('c');
 const demo = !P.has('de') && !CID;
