@@ -458,7 +458,7 @@ if (!CSS.supports('animation-timeline: scroll()') && !matchMedia('(prefers-reduc
 }
 
 // Título: va cambiando de persona mientras se ve la cabecera. Todas en femenino, porque debajo dice "Ella elige".
-const WHO = ['Un amigo', 'Un familiar', 'Tu hermano', 'Tu primo', 'Tu cuñado', 'Tu sobrino', 'Un vecino'];
+const WHO = ['Un amigo', 'Un familiar', 'Tu hermano', 'Tu primo', 'Tu cuñada', 'Tu sobrino', 'Un vecino'];
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const w = $('quien'); let i = 0, shown = true;
   new IntersectionObserver(([e]) => { shown = e.isIntersecting; }).observe(w);
